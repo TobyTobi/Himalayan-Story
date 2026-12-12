@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citizenship · Himalayan expeditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b121a;--ink:#e8eef3;--mute:#8fa0ae;--gold:#ffd83d;--serif:"Bodoni Moda","Didot","Bodoni Moda",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:44px 24px 50px;position:relative}
+
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+h1{font:400 56px/1 var(--serif);margin:0;letter-spacing:-1.2px}
+h1 b{font-weight:800}
+.tg{display:flex;gap:6px;background:rgba(255,255,255,.04);border-radius:999px;padding:4px}
+.tg button{all:unset;cursor:pointer;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:7px 15px;border-radius:999px;transition:background .2s,color .2s}
+.tg button[aria-pressed=true]{background:var(--ink);color:#0b121a}
+.tg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lead{color:var(--mute);margin:14px 0 0;max-width:520px}
+.lead b{color:var(--ink);font-weight:600}
+svg#sv{display:block;width:100%;height:auto;margin-top:-10px}
+.ring{cursor:pointer}
+.tt{position:fixed;z-index:9;pointer-events:none;opacity:0;transition:opacity .15s;background:rgba(11,18,26,.97);border:1px solid #2a3945;border-radius:12px;padding:12px 14px;font:500 11px/1.7 var(--mono);color:var(--mute);width:230px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8)}
+.tt b{display:block;font:700 20px/1.1 var(--serif);color:var(--ink);margin-bottom:6px}
+.tt .r{display:flex;justify-content:space-between}.tt em{font-style:normal;color:var(--ink)}.tt .s em{color:var(--gold)}
+.note{font:400 12px var(--mono);color:var(--mute);margin-top:6px}
+</style><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><style id="emb">.tg{background:none!important;padding:0!important;gap:28px!important;border-radius:0!important}.tg button,.pills button{font:500 13px "IBM Plex Sans",sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#8fa0ae!important;padding:4px 0!important;border:0!important;border-bottom:1.5px solid transparent!important;border-radius:0!important;background:none!important;flex:0 0 auto!important}.tg button[aria-pressed=true],.pills button[aria-pressed=true]{color:#e8eef3!important;border-bottom-color:#ffd83d!important;background:none!important}.pills{gap:28px!important}.fact{border:0!important;padding:14px 0!important}.kick,.k{display:none!important}.wrap{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}body{padding-left:0!important;padding-right:0!important;padding-top:0!important}.wrap{padding-top:28px!important}</style></head><body>
+<div class="wrap">
+<div class="hd"><h1>Thirty nations, <b id="hm">by members</b></h1><div class="tg" id="tg" role="group" aria-label="Rank by"></div></div>
+<p class="lead" id="lead"></p>
+<svg id="sv" viewBox="0 0 1320 670" role="img" aria-label="Nested arcs of 30 nationalities"></svg>
+<p class="note" id="note"></p>
+</div>
+<div class="tt" id="tt"></div>
+<script>
+const C=[{"citizenship": "Nepal", "members": 16135, "success_rate": 0.6281, "deaths": 315}, {"citizenship": "USA", "members": 6448, "success_rate": 0.3305, "deaths": 46}, {"citizenship": "Japan", "members": 6432, "success_rate": 0.2984, "deaths": 123}, {"citizenship": "UK", "members": 5219, "success_rate": 0.2899, "deaths": 43}, {"citizenship": "France", "members": 4611, "success_rate": 0.2733, "deaths": 57}, {"citizenship": "Spain", "members": 3326, "success_rate": 0.2381, "deaths": 38}, {"citizenship": "S Korea", "members": 2913, "success_rate": 0.2025, "deaths": 58}, {"citizenship": "Italy", "members": 2764, "success_rate": 0.2504, "deaths": 25}, {"citizenship": "Germany", "members": 2661, "success_rate": 0.3281, "deaths": 32}, {"citizenship": "Switzerland", "members": 2458, "success_rate": 0.3263, "deaths": 25}, {"citizenship": "China", "members": 2285, "success_rate": 0.6131, "deaths": 18}, {"citizenship": "Austria", "members": 2137, "success_rate": 0.2939, "deaths": 24}, {"citizenship": "India", "members": 2013, "success_rate": 0.4183, "deaths": 41}, {"citizenship": "Australia", "members": 1416, "success_rate": 0.322, "deaths": 21}, {"citizenship": "Poland", "members": 1404, "success_rate": 0.2721, "deaths": 28}, {"citizenship": "Russia", "members": 1335, "success_rate": 0.4449, "deaths": 27}, {"citizenship": "Canada", "members": 1127, "success_rate": 0.2972, "deaths": 8}, {"citizenship": "New Zealand", "members": 806, "success_rate": 0.3846, "deaths": 7}, {"citizenship": "W Germany", "members": 784, "success_rate": 0.287, "deaths": 15}, {"citizenship": "Netherlands", "members": 744, "success_rate": 0.254, "deaths": 9}, {"citizenship": "Czech Republic", "members": 654, "success_rate": 0.2508, "deaths": 10}, {"citizenship": "Norway", "members": 575, "success_rate": 0.4139, "deaths": 0}, {"citizenship": "Slovenia", "members": 573, "success_rate": 0.2478, "deaths": 16}, {"citizenship": "Yugoslavia", "members": 496, "success_rate": 0.1855, "deaths": 8}, {"citizenship": "Belgium", "members": 469, "success_rate": 0.2473, "deaths": 5}, {"citizenship": "Sweden", "members": 364, "success_rate": 0.2995, "deaths": 3}, {"citizenship": "Ukraine", "members": 356, "success_rate": 0.4972, "deaths": 3}, {"citizenship": "Czechoslovakia", "members": 355, "success_rate": 0.138, "deaths": 11}, {"citizenship": "Iran", "members": 335, "success_rate": 0.4597, "deaths": 4}, {"citizenship": "Mexico", "members": 285, "success_rate": 0.3965, "deaths": 2}];
+const nf=new Intl.NumberFormat('en-US'),pc=v=>(v*100).toFixed(1)+'%';
+// ---- flags (viewBox 30x20) ----
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const H3=(a,b,c)=>R(0,0,30,6.67,a)+R(0,6.66,30,6.68,b)+R(0,13.33,30,6.67,c);
+const V3=(a,b,c)=>R(0,0,10,20,a)+R(10,0,10,20,b)+R(20,0,10,20,c);
+const star=(cx,cy,r,f,rot=0)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+rot+i*Math.PI/5,rr=i%2?r*.4:r;p+=(cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2)+' '}return `<polygon points="${p}" fill="${f}"/>`};
+const UJ=(w,h)=>{// union jack in w x h at origin
+ return `<g>${R(0,0,w,h,'#012169')}<path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="#fff" stroke-width="${h*.2}"/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="#C8102E" stroke-width="${h*.07}"/><path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#fff" stroke-width="${h*.33}"/><path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#C8102E" stroke-width="${h*.2}"/></g>`};
+const nordic=(bg,cr,inner)=>R(0,0,30,20,bg)+R(8,0,5,20,cr)+R(0,7.5,30,5,cr)+(inner?R(9.25,0,2.5,20,inner)+R(0,8.75,30,2.5,inner):'');
+const F={
+ 'Nepal':{w:16.4,s:`<path d="M0 0L16.4 9.2H5.6L16.4 20H0Z" fill="#DC143C" stroke="#003893" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.6 5.4a2.6 2.6 0 0 0 5.2 0a2.6 1.7 0 0 1-5.2 0z" fill="#fff"/>${star(5.2,6.6,1.3,'#fff')}${star(5.2,15.3,2.1,'#fff',.31)}`},
+ 'USA':{s:(()=>{let s='';for(let i=0;i<13;i++)s+=R(0,i*20/13,30,20/13+.02,i%2?'#fff':'#B22234');s+=R(0,0,12,20*7/13,'#3C3B6E');for(let r=0;r<5;r++)for(let c=0;c<6;c++)s+=`<circle cx="${1.1+c*1.95}" cy="${1.2+r*1.95}" r=".42" fill="#fff"/>`;return s})()},
+ 'Japan':{s:R(0,0,30,20,'#fff')+'<circle cx="15" cy="10" r="6" fill="#BC002D"/>'},
+ 'UK':{s:UJ(30,20)},
+ 'France':{s:V3('#0055A4','#fff','#EF4135')},
+ 'Spain':{s:R(0,0,30,5,'#AA151B')+R(0,5,30,10,'#F1BF00')+R(0,15,30,5,'#AA151B')+R(6,7.5,3.5,5,'#AA151B')},
+ 'S Korea':{s:R(0,0,30,20,'#fff')+'<path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0" fill="#0047A0"/>'+[[4.5,4,-33],[25.5,4,33],[4.5,16,33],[25.5,16,-33]].map(([x,y,a])=>`<g transform="translate(${x},${y}) rotate(${a})">${R(-2.2,-1.6,4.4,.7,'#000')+R(-2.2,-.35,4.4,.7,'#000')+R(-2.2,.9,4.4,.7,'#000')}</g>`).join('')},
+ 'Italy':{s:V3('#009246','#fff','#CE2B37')},
+ 'Germany':{s:H3('#000','#DD0000','#FFCE00')},
+ 'W Germany':{s:H3('#000','#DD0000','#FFCE00')},
+ 'Switzerland':{w:20,s:R(0,0,20,20,'#DA291C')+R(8.1,4,3.8,12,'#fff')+R(4,8.1,12,3.8,'#fff')},
+ 'China':{s:R(0,0,30,20,'#EE1C25')+star(5,5,3,'#FFFF00')+star(10,2,1,'#FFFF00',.4)+star(12,4,1,'#FFFF00',.9)+star(12,7,1,'#FFFF00',0)+star(10,9,1,'#FFFF00',.4)},
+ 'Austria':{s:H3('#ED2939','#fff','#ED2939')},
+ 'India':{s:H3('#FF9933','#fff','#138808')+'<circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".55"/><circle cx="15" cy="10" r=".55" fill="#000080"/>'},
+ 'Australia':{s:R(0,0,30,20,'#012169')+UJ(15,10)+star(7.5,15,2.2,'#fff')+star(22.5,16.5,1.1,'#fff')+star(19.5,9,1.1,'#fff')+star(22.5,4,1.1,'#fff')+star(25.5,8,1.1,'#fff')},
+ 'Poland':{s:R(0,0,30,10,'#fff')+R(0,10,30,10,'#DC143C')},
+ 'Russia':{s:H3('#fff','#0039A6','#D52B1E')},
+ 'Canada':{s:R(0,0,7.5,20,'#D80621')+R(7.5,0,15,20,'#fff')+R(22.5,0,7.5,20,'#D80621')+'<path d="M15 3.2l1.1 2.2 1.2-.6-.5 3.6 1.7-1.9.4 1.1 2.1-.4-.7 2.3.9.4-3.3 2.7.3 1.1-3.1-.4.1 3.2h-.6l.1-3.2-3.1.4.3-1.1-3.3-2.7.9-.4-.7-2.3 2.1.4.4-1.1 1.7 1.9-.5-3.6 1.2.6z" fill="#D80621"/>'},
+ 'New Zealand':{s:R(0,0,30,20,'#012169')+UJ(15,10)+[[22.5,15.5,1.5],[19.8,8.4,1.2],[22.5,3.8,1.2],[25.4,7.4,1.2]].map(([x,y,r])=>star(x,y,r+.45,'#fff')+star(x,y,r,'#C8102E')).join('')},
+ 'Netherlands':{s:H3('#AE1C28','#fff','#21468B')},
+ 'Czech Republic':{s:R(0,0,30,10,'#fff')+R(0,10,30,10,'#D7141A')+'<path d="M0 0L15 10L0 20Z" fill="#11457E"/>'},
+ 'Czechoslovakia':{s:R(0,0,30,10,'#fff')+R(0,10,30,10,'#D7141A')+'<path d="M0 0L15 10L0 20Z" fill="#11457E"/>'},
+ 'Norway':{s:nordic('#BA0C2F','#fff','#00205B')},
+ 'Slovenia':{s:H3('#fff','#0000FF','#FF0000')+'<path d="M6 3.5h5v4.5a2.5 2.5 0 0 1-5 0z" fill="#0000FF" stroke="#FF0000" stroke-width=".5"/><path d="M6.5 8l1.3-2 .7 1 .7-1 1.3 2" fill="#fff"/>'},
+ 'Yugoslavia':{s:H3('#0C4076','#fff','#C6363C')+star(15,10,4.4,'#FFD700')+star(15,10,3.7,'#C6363C')},
+ 'Belgium':{s:V3('#000','#FDDA24','#EF3340')},
+ 'Sweden':{s:nordic('#006AA7','#FECC02')},
+ 'Ukraine':{s:R(0,0,30,10,'#0057B7')+R(0,10,30,10,'#FFD700')},
+ 'Iran':{s:H3('#239F40','#fff','#DA0000')+'<circle cx="15" cy="10" r="1.9" fill="none" stroke="#DA0000" stroke-width=".7"/>'},
+ 'Mexico':{s:V3('#006847','#fff','#CE1126')+'<circle cx="15" cy="10" r="2.4" fill="#8C5A2B"/><path d="M12.9 11.6q2.1 1.6 4.2 0" stroke="#006847" stroke-width=".6" fill="none"/>'}
+};
+
+C.forEach(c=>c.dr=c.deaths/c.members*100);
+const M=[{k:'members',l:'Members',h:'by members',f:v=>nf.format(v),sq:1},{k:'success_rate',l:'Success rate',h:'by success',f:pc,sq:0},{k:'deaths',l:'Deaths',h:'by deaths',f:v=>nf.format(v),sq:1}];
+let cur=M[0],hov=-1;
+const TM=C.reduce((a,c)=>a+c.members,0),NP=C.find(c=>c.citizenship==='Nepal');
+document.getElementById('lead').innerHTML=`The 30 nationalities with the most expedition members account for <b>${nf.format(TM)}</b> climbers. <b>Nepal</b> alone supplies ${pc(NP.members/TM)} of them, with the highest success rate, <b>${pc(NP.success_rate)}</b>.`;
+document.getElementById('note').textContent='Data: Citizenship sheet · hover an arc for its values · arc length ∝ √value for members and deaths, linear for success rate · historic states listed as in the data, flags simplified';
+const ns='http://www.w3.org/2000/svg',sv=document.getElementById('sv'),tt=document.getElementById('tt');
+const el=(n,a,p)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+const CX=660,CY=640,RO=600,GAP=17,BW=13,FR=11.5;
+sv.insertAdjacentHTML('beforeend','<defs><clipPath id="fc"><circle r="'+(FR-1)+'"/></clipPath></defs>');
+const gT=el('g',{},sv),gS=el('g',{},sv),gR=el('g',{},sv),gL=el('g',{},sv);
+const pt=(r,t)=>[CX+r*Math.cos(t),CY-r*Math.sin(t)];
+// tracks drawn per ring in update
+C.forEach((c,i)=>{c.g=el('g',{class:'ring'},gR);
+ c.tr=el('path',{fill:'none',stroke:'#111d28','stroke-width':BW,'stroke-linecap':'round'},c.g);
+ c.bar=el('path',{fill:'none',stroke:'#5e7f97','stroke-width':BW,'stroke-linecap':'round'},c.g);
+ const f=F[c.citizenship],fw=f.w||30,s=(2*(FR-1))/20;
+ c.fl=el('g',{},c.g);el('circle',{r:FR,fill:'#0b121a'},c.fl);
+ const cg=el('g',{'clip-path':'url(#fc)'},c.fl);const ig=el('g',{transform:`translate(${-fw*s/2},${-(FR-1)}) scale(${s})`},cg);ig.innerHTML=f.s;
+ c.hl=el('circle',{r:FR-1,fill:'none',stroke:'#fff','stroke-opacity':.25,'stroke-width':1},c.fl);
+ c.g.onmousemove=e=>{hover(i,e)};c.g.onmouseleave=()=>{hover(-1)}});
+// spokes
+const gSp=gS;
+function spokes(){gSp.textContent='';const mx=Math.max(...C.map(c=>c[cur.k]));
+ [.25,.5,.75,1].forEach(q=>{const t=Math.PI-q*Math.PI,a=pt(RO-C.length*GAP+GAP*.4,t),b=pt(RO+16,t);
+  el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#2a3945','stroke-width':1,'stroke-dasharray':'2 4'},gSp);
+  })}
+// state
+C.forEach(c=>{c.r=RO;c.f=0;c.tr_=c.f});
+function target(){const ord=[...C].sort((a,b)=>b[cur.k]-a[cur.k]),mx=ord[0][cur.k];ord.forEach((c,i)=>{c.rt=RO-i*GAP;c.ft=Math.max(.012,cur.sq?Math.sqrt(c[cur.k]/mx):c[cur.k]/mx);c.rank=i})}
+function paint(c){const r=c.r,f=c.f,t1=Math.PI-f*Math.PI,a=pt(r,Math.PI),b=pt(r,t1),T=pt(r,0);
+ c.tr.setAttribute('d',`M${a[0]} ${a[1]}A${r} ${r} 0 0 1 ${T[0]} ${T[1]}`);
+ c.bar.setAttribute('d',`M${a[0]} ${a[1]}A${r} ${r} 0 0 1 ${b[0]} ${b[1]}`);
+ const on=hov===C.indexOf(c),k=on?1.45:1;c.fl.setAttribute('transform',`translate(${b[0]},${b[1]}) scale(${k})`);
+ c.bar.setAttribute('stroke',on?'#ffd83d':'#5e7f97');c.g.style.opacity=hov<0||on?1:.5;
+}
+let raf;
+function go(anim){target();spokes();const from=C.map(c=>[c.r,c.f]),t0=performance.now(),D=anim?900:1;cancelAnimationFrame(raf);
+ const st=n=>{const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;C.forEach((c,i)=>{c.r=from[i][0]+(c.rt-from[i][0])*e;c.f=from[i][1]+(c.ft-from[i][1])*e;paint(c)});if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+function hover(i,e){const prev=hov;hov=i;if(i>=0){const c=C[i];gR.append(c.g);
+  const rk=k=>[...C].sort((a,b)=>b[k]-a[k]).indexOf(c)+1;
+  tt.innerHTML=`<b>${c.citizenship}</b>${M.map(m=>`<div class="r${m===cur?' s':''}"><span>${m.l} · #${rk(m.k)}</span><em>${m.f(c[m.k])}</em></div>`).join('')}<div class="r"><span>Deaths per 100</span><em>${c.dr.toFixed(2)}</em></div>`;
+  tt.style.opacity=1;let L=e.clientX+16,T=e.clientY+14;const w=tt.offsetWidth,h=tt.offsetHeight;if(L+w>innerWidth-8)L=e.clientX-w-16;if(T+h>innerHeight-8)T=e.clientY-h-14;tt.style.left=L+'px';tt.style.top=T+'px'}else tt.style.opacity=0;
+ if(prev!==i)C.forEach(paint)}
+const tg=document.getElementById('tg');
+M.forEach(m=>{const b=document.createElement('button');b.textContent=m.l;b.setAttribute('aria-pressed',m===cur);b.onclick=()=>{cur=m;document.getElementById('hm').textContent=m.h;[...tg.children].forEach(x=>x.setAttribute('aria-pressed',x===b));go(true)};tg.append(b)});
+go(false);
+// intro: grow arcs
+(function(){const t0=performance.now(),tf=C.map(c=>c.ft);C.forEach(c=>{c.f=0});const st=n=>{const p=Math.min(1,(n-t0)/1400);C.forEach((c,i)=>{const q=Math.min(1,Math.max(0,(p*1.4-i*.012))),e=1-Math.pow(1-q,3);c.f=tf[i]*e;c.r=c.rt;paint(c)});if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})();
+</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>
