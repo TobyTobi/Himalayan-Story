@@ -108,7 +108,7 @@ draw(0);
 let started=false;
 function play(){if(started)return;started=true;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return}
- const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/2200);draw(t);if(t<1)requestAnimationFrame(f)})(t0)}
+ const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/1000);draw(t);if(t<1)requestAnimationFrame(f)})(t0)}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)play()},{threshold:.25}).observe(svg);
 
 // legends

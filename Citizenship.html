@@ -112,7 +112,7 @@ function paint(c){const r=c.r,f=c.f,t1=Math.PI-f*Math.PI,a=pt(r,Math.PI),b=pt(r,
  c.bar.setAttribute('stroke',on?'#ffd83d':'#5e7f97');c.g.style.opacity=hov<0||on?1:.5;
 }
 let raf;
-function go(anim){target();spokes();const from=C.map(c=>[c.r,c.f]),t0=performance.now(),D=anim?900:1;cancelAnimationFrame(raf);
+function go(anim){target();spokes();const from=C.map(c=>[c.r,c.f]),t0=performance.now(),D=anim?450:1;cancelAnimationFrame(raf);
  const st=n=>{const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;C.forEach((c,i)=>{c.r=from[i][0]+(c.rt-from[i][0])*e;c.f=from[i][1]+(c.ft-from[i][1])*e;paint(c)});if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
 function hover(i,e){const prev=hov;hov=i;if(i>=0){const c=C[i];gR.append(c.g);
   const rk=k=>[...C].sort((a,b)=>b[k]-a[k]).indexOf(c)+1;
@@ -123,5 +123,5 @@ const tg=document.getElementById('tg');
 M.forEach(m=>{const b=document.createElement('button');b.textContent=m.l;b.setAttribute('aria-pressed',m===cur);b.onclick=()=>{cur=m;document.getElementById('hm').textContent=m.h;[...tg.children].forEach(x=>x.setAttribute('aria-pressed',x===b));go(true)};tg.append(b)});
 go(false);
 // intro: grow arcs
-(function(){const t0=performance.now(),tf=C.map(c=>c.ft);C.forEach(c=>{c.f=0});const st=n=>{const p=Math.min(1,(n-t0)/1400);C.forEach((c,i)=>{const q=Math.min(1,Math.max(0,(p*1.4-i*.012))),e=1-Math.pow(1-q,3);c.f=tf[i]*e;c.r=c.rt;paint(c)});if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})();
+(function(){const t0=performance.now(),tf=C.map(c=>c.ft);C.forEach(c=>{c.f=0});const st=n=>{const p=Math.min(1,(n-t0)/700);C.forEach((c,i)=>{const q=Math.min(1,Math.max(0,(p*1.4-i*.012))),e=1-Math.pow(1-q,3);c.f=tf[i]*e;c.r=c.rt;paint(c)});if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})();
 </script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>

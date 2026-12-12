@@ -120,6 +120,6 @@ cv.addEventListener('mouseleave',()=>{hov=null;tip(null);draw()});
 cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),h=pick(e.clientX-b.left,e.clientY-b.top);sel=h&&h.t==='r'?(sel===h.i?-1:h.i):-1;MB.forEach(m=>m.b.setAttribute('aria-pressed',m.i===sel));draw()});
 addEventListener('resize',size);
 size();
-const I0=performance.now();(function go(n){reveal=Math.max(0,Math.min(1,(n-I0)/1600));draw();if(reveal<1)requestAnimationFrame(go)})(I0);
+const I0=performance.now();(function go(n){reveal=Math.max(0,Math.min(1,(n-I0)/800));draw();if(reveal<1)requestAnimationFrame(go)})(I0);
 setTimeout(()=>{if(reveal<1){reveal=1;draw()}},2000);
 </script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>
