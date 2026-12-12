@@ -32,7 +32,7 @@ h1{font:700 34px/1.15 var(--serif);margin:0 0 8px}
 .hud button:hover{background:#1b2833}
 .hud label{font:500 11px var(--mono);color:var(--mute);display:flex;align-items:center;gap:6px;background:rgba(11,18,26,.78);border:1px solid #44586a;border-radius:8px;padding:4px 10px}
 .hud input{width:80px;accent-color:#ffd83d}
-.leg{position:absolute;left:14px;bottom:12px;font:500 11px var(--mono);color:var(--mute);background:rgba(11,18,26,.84);border:1px solid #2a3945;border-radius:12px;backdrop-filter:blur(4px);padding:8px 12px;max-width:290px}
+.leg{position:absolute;left:14px;bottom:12px;font:500 11px var(--mono);color:var(--mute);background:rgba(11,18,26,.84);border:1px solid #2a3945;border-radius:12px;padding:8px 12px;max-width:290px}
 .leg b{color:var(--ink);font-weight:600}
 .bar{height:8px;border-radius:4px;margin:6px 0 3px}
 .bar+div{display:flex;justify-content:space-between}
@@ -49,7 +49,7 @@ h1{font:700 34px/1.15 var(--serif);margin:0 0 8px}
 .rank small{color:var(--mute);font:400 10px var(--mono);margin-left:6px}
 .note{margin-top:16px;font-size:12.5px;color:var(--mute);max-width:900px}
 @media(max-width:900px){.hud{max-width:100%}}
-.hexp{position:absolute;right:12px;bottom:12px;width:168px;backdrop-filter:blur(4px);background:rgba(11,18,26,.84);border:1px solid #2a3945;border-radius:12px;padding:10px 12px 8px}
+.hexp{position:absolute;right:12px;bottom:12px;width:168px;background:rgba(11,18,26,.84);border:1px solid #2a3945;border-radius:12px;padding:10px 12px 8px}
 .hh b{display:block;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .hh span{display:block;font:400 9.5px var(--mono);color:var(--mute);margin-top:2px}
 #off{display:block;width:100%;height:auto;margin-top:4px}
@@ -201,7 +201,7 @@ function draw(){
  const key=[cam.lon.toFixed(4),cam.lat.toFixed(4),cam.k.toFixed(1),cam.tilt.toFixed(2),W,H].join('|');
  if(key!==bgKey){bgKey=key;
  bx.clearRect(0,0,W,H);
- if(k<W*2){bx.save();bx.shadowColor='rgba(110,180,255,.45)';bx.shadowBlur=36;bx.strokeStyle='rgba(110,180,255,.35)';bx.lineWidth=2;bx.beginPath();bx.arc(Cx,Cy,k*1.004,0,7);bx.stroke();bx.restore()}
+ if(k<W*2){bx.save();bx.shadowColor='rgba(110,180,255,.45)';bx.shadowBlur=0;bx.strokeStyle='rgba(110,180,255,.35)';bx.lineWidth=2;bx.beginPath();bx.arc(Cx,Cy,k*1.004,0,7);bx.stroke();bx.restore()}
  bx.fillStyle='#0f2233';bx.beginPath();bpath({type:'Sphere'});bx.fill();
  const step=k<900?15:k<2200?10:k<4500?2:1,ext=k>1800?[cam.lon-22,cam.lat-14,cam.lon+22,cam.lat+14]:null;
  bx.strokeStyle='rgba(120,170,210,.12)';bx.lineWidth=.6;bx.beginPath();bpath(graticule(step,ext));bx.stroke();
@@ -210,7 +210,7 @@ function draw(){
  bx.fillStyle='#1a2b39';bx.strokeStyle='#3d5a6e';bx.lineWidth=.8;
  bx.beginPath();GEO.region.forEach(x=>{if(x.n!=='Nepal')bpath(x.g)});bx.fill();bx.stroke();
  const np=GEO.region.find(x=>x.n==='Nepal');
- bx.save();bx.fillStyle='#22384a';bx.shadowColor='rgba(143,190,220,.35)';bx.shadowBlur=18;bx.beginPath();bpath(np.g);bx.fill();bx.restore();
+ bx.save();bx.fillStyle='#22384a';bx.shadowColor='rgba(143,190,220,.35)';bx.shadowBlur=0;bx.beginPath();bpath(np.g);bx.fill();bx.restore();
  bx.strokeStyle='#8fb3c9';bx.lineWidth=1.3;bx.beginPath();bpath(np.g);bx.stroke();
  }
  ctx.clearRect(0,0,W,H);ctx.drawImage(bgc,0,0,W,H);
@@ -227,7 +227,7 @@ function draw(){
   ctx.globalAlpha=.16;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(b[0],b[1],hr,hr*sq,0,0,7);ctx.fill();ctx.globalAlpha=1;
   if(isH){ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(b[0],b[1],hr+4,(hr+4)*sq,0,0,7);ctx.stroke()}
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(b[0],b[1],1.8,1.8*sq,0,0,7);ctx.fill();
-  ctx.save();ctx.shadowColor=col;ctx.shadowBlur=isH?22:(ok&&t>.35?10:0);ctx.fillStyle=isH?'#fff':col;ctx.beginPath();ctx.arc(tp[0],tp[1],(ok?2.4+3.2*t:2)*(isH?1.5:1),0,7);ctx.fill();ctx.restore();
+  ctx.save();ctx.shadowColor=col;ctx.shadowBlur=0;ctx.fillStyle=isH?'#fff':col;ctx.beginPath();ctx.arc(tp[0],tp[1],(ok?2.4+3.2*t:2)*(isH?1.5:1),0,7);ctx.fill();ctx.restore();
   hits.push({i,b,tp,t})}
  // labels
  if(f>.3){const cr=cv.getBoundingClientRect(),boxes=['.hexp','.leg','.hud'].map(q=>{const e=document.querySelector(q).getBoundingClientRect();return[e.left-cr.left-4,e.top-cr.top-4,e.right-cr.left+4,e.bottom-cr.top+4]});ctx.font='600 11px '+getComputedStyle(document.body).getPropertyValue('--mono');ctx.textBaseline='middle';
@@ -319,4 +319,4 @@ document.getElementById('tx').onclick=unpin;
 size();onMetric();
 if(reduce){Object.assign(tgt,HIM);jump()}else{setTimeout(()=>Object.assign(tgt,HIM),500)}
 requestAnimationFrame(frame);
-</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>
+</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);post()})();</script></body></html>

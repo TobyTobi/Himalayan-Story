@@ -9,7 +9,6 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 24px 120px;overflow:hidden}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .in{position:relative;max-width:1100px;margin:0 auto;width:100%;text-align:center}
 
 .hero h1{font:400 clamp(64px,13vw,168px)/.92 var(--serif);letter-spacing:-.03em;margin:18px 0 26px}
@@ -51,13 +50,12 @@ iframe{display:block;width:100%;height:900px;border:0;background:var(--bg)}
 ::selection{background:var(--gold);color:#0b121a}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 
 <div id="alt"><div class="tr"></div><div class="fl" id="fl"></div><div class="hi">8,850</div><div class="lo">5,000</div><div class="mk" id="mk"></div><div class="rd" id="rd">5,000 m</div></div>
 
 <section class="hero" id="s0" data-alt="5000">
-<canvas id="snow"></canvas>
 <div class="in">
 <h1>The <b>Climb</b></h1>
 <p>Every expedition in the Himalayan Database, from base camp to the summit of Everest. Each section is higher on the mountain. Scroll to climb.</p>
@@ -106,7 +104,7 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!en.
 fr.forEach(f=>{io.observe(f);f.addEventListener('load',()=>{if(f._sent)f.contentWindow.postMessage({enter:1},'*')})});
 // kpi count up
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const kp=[...document.querySelectorAll('[data-n]')];if(RM)kp.forEach(k=>k.textContent=(+k.dataset.n).toLocaleString('en-US'));const t0=performance.now();
-if(!RM)(function tick(){const t=Math.min(1,(performance.now()-t0)/1000),e=1-Math.pow(1-t,3);kp.forEach(k=>k.textContent=Math.round(k.dataset.n*e).toLocaleString('en-US'));if(t<1)requestAnimationFrame(tick)})();
+kp.forEach(k=>k.textContent=(+k.dataset.n).toLocaleString('en-US'));
 // altimeter
 const A0=5000,A1=8850,alt=document.getElementById('alt'),mk=document.getElementById('mk'),rd=document.getElementById('rd'),fl=document.getElementById('fl');
 const secs=[document.getElementById('s0'),...box.children,document.getElementById('sm')];
@@ -114,10 +112,5 @@ secs.forEach(s=>{const k=document.createElement('div');k.className='tk';k.style.
 function upd(){const y=scrollY+innerHeight*.45,P=secs.map(s=>[s.getBoundingClientRect().top+scrollY,+s.dataset.alt]);let a=A0;
  if(y>=P[P.length-1][0]){a=A1}else{for(let i=0;i<P.length-1;i++)if(y>=P[i][0]&&y<P[i+1][0]){a=P[i][1]+(P[i+1][1]-P[i][1])*(y-P[i][0])/(P[i+1][0]-P[i][0]);break}}
  const p=(a-A0)/(A1-A0)*100;mk.style.bottom=`calc(${p}% - 6px)`;rd.style.bottom=`calc(${p}% - 8px)`;fl.style.height=p+'%';document.querySelector('#alt .hi').style.visibility=p>92?'hidden':'visible';document.querySelector('#alt .lo').style.visibility=p<8?'hidden':'visible';rd.textContent=(Math.round(a/10)*10).toLocaleString('en-US')+' m'}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,600);upd();
-// snow
-const sc=document.getElementById('snow'),sx=sc.getContext('2d');let SW,SH,F=[];
-function sz(){SW=sc.width=sc.clientWidth;SH=sc.height=sc.clientHeight;F=Array.from({length:Math.round(SW/26)},()=>({x:Math.random()*SW,y:Math.random()*SH,r:.6+Math.random()*1.8,v:.15+Math.random()*.5,p:Math.random()*6.28,o:.3+Math.random()*.4}))}
-sz();addEventListener('resize',sz);
-let snowOn=true,snR=0;function sn(t){snR=1;sx.clearRect(0,0,SW,SH);F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/1500+f.p)*.25;if(f.y>SH){f.y=-4;f.x=Math.random()*SW}const g=f.y/SH;sx.fillStyle=`rgba(${Math.round(160+95*g)},${Math.round(190+26*g)},${Math.round(220-160*g)},${f.o})`;sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()});if(snowOn)requestAnimationFrame(sn);else snR=0}if(!RM){sn(0);new IntersectionObserver(es=>{snowOn=es[0].isIntersecting;if(snowOn&&!snR)requestAnimationFrame(sn)}).observe(document.getElementById("s0"))}
+let sq=0;addEventListener('scroll',()=>{if(!sq){sq=1;requestAnimationFrame(()=>{sq=0;upd()})}},{passive:true});addEventListener('resize',upd);upd();
 </script></body></html>

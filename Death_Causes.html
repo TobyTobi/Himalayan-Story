@@ -44,7 +44,7 @@ function size(){W=cv.clientWidth;const mob=W<600;K=(W-AX0-20)/(HMAX-HMIN);H=mob?
 function fall(p,T){const t=(T-p.dl)/(p.sp*1+.6);if(t<=0)return null;
  if(t>=1)return{x:p.tx,y:p.y,s:1};const e=1-Math.pow(1-t,2.4),x0=AX0-24;return{x:x0+(p.tx-x0)*e,y:p.y+p.wd*(1-e)*Math.sin(t*5+p.ph),s:0}}
 let rq=0;const kick=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;draw()})};
-function draw(){const T=(performance.now()-t0)/1000;cx.clearRect(0,0,W,H);
+function draw(){const T=99;cx.clearRect(0,0,W,H);
  cx.fillStyle='rgba(255,216,61,.03)';cx.fillRect(X(8000),0,X(HMAX)-X(8000),AY);
  cx.font='500 10px "IBM Plex Mono",monospace';cx.textBaseline='top';cx.textAlign='center';
  for(let h=5000;h<=8500;h+=500){const x=X(h);cx.strokeStyle='rgba(232,238,243,.07)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,AY+5);cx.stroke();cx.fillStyle='rgba(232,238,243,.5)';cx.fillText(h.toLocaleString('en-US')+' m',x,AY+12)}
@@ -65,12 +65,12 @@ function draw(){const T=(performance.now()-t0)/1000;cx.clearRect(0,0,W,H);
  for(const l of LB){const on=hov<0||hov===l.i,hv=hov===l.i;cx.globalAlpha=on?1:.25;cx.fillStyle=col(D[l.i][2],1);cx.beginPath();cx.arc(l.x,AY,hv?4.5:3,0,7);cx.fill();cx.strokeStyle='#0b121a';cx.lineWidth=1.5;cx.stroke();cx.globalAlpha=1}
  cx.textAlign='left';cx.textBaseline='alphabetic';cx.fillStyle='#ffd83d';cx.font='800 '+(W<600?44:78)+'px "Bodoni Moda",serif';cx.fillText(settled.toLocaleString('en-US'),AX0,W<600?50:84);
  cx.fillStyle='rgba(232,238,243,.55)';cx.font='500 10px "IBM Plex Mono",monospace';cx.fillText('DEATHS',AX0+2,W<600?68:106);
- if((t0<1e11&&T<4)||hov>=0)kick()}
+ }
 function pickCause(x,y){if(y>AY+6)return -1;let b=-1,bd=1e9;D.forEach((d,i)=>{const sp=spr(d)*K*.9,dx=Math.abs(x-X(d[2]));if(dx<Math.max(sp,8)&&dx<bd){bd=dx;b=i}});return b}
-cv.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect();const i=pickCause(e.clientX-b.left,e.clientY-b.top);hov=i;
+cv.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect();const i=pickCause(e.clientX-b.left,e.clientY-b.top);if(hov!==i){hov=i;kick()}
  if(i<0){tt.style.opacity=0;return}const d=D[i];
  tt.innerHTML=`<b>${d[0]}</b><span>Deaths</span> ${d[1].toLocaleString('en-US')} · ${(d[1]/TOT*100).toFixed(1)}%<br><span>Avg height</span> ${d[2].toLocaleString('en-US')} m`;
  tt.style.left=Math.min(e.clientX+16,innerWidth-210)+'px';tt.style.top=(e.clientY+16)+'px';tt.style.opacity=1});
 cv.addEventListener('mouseleave',()=>{hov=-1;tt.style.opacity=0;kick()});
 addEventListener('message',e=>{if(e.data&&e.data.enter&&t0>1e11){t0=performance.now();kick()}});addEventListener('resize',()=>{size();kick()});size();draw();
-</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>
+</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);post()})();</script></body></html>

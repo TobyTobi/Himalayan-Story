@@ -72,7 +72,7 @@ for(let d=0;d<N/10;d++){const a=-Math.PI/2+d*10*TW,p=Pt(C,C,60,a),q=Pt(C,C,RW1+2
  const am=a+5*TW,deg=am*180/Math.PI,tp=Pt(C,C,RW1+46,am),flip=Math.sin(am)>0;
  S('text',{x:tp[0],y:tp[1]+4,'text-anchor':'middle','font-size':13,'letter-spacing':'.1em',fill:'#b8c6d1',transform:`rotate(${flip?deg-90:deg+90} ${tp[0]} ${tp[1]})`},web,(ROWS[d*10].year)+'s')}
 // petals, line, glyphs
-const petG=S('g',{filter:'url(#glow)'},svg),petals=ROWS.map(()=>S('path',{fill:GOLD},petG));
+const petG=S('g',{},svg),petals=ROWS.map(()=>S('path',{fill:GOLD},petG));
 const pos=ROWS.map((r,i)=>r.expeditions?Pt(C,C,RW0+(RW1-RW0)*rate(r),ang(i)):null);
 const pts=pos.filter(Boolean);
 const line=S('polyline',{points:pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),fill:'none',stroke:ICE,'stroke-width':1.2,'stroke-dasharray':'1.5 3.5','stroke-opacity':.85},svg);
@@ -108,7 +108,7 @@ draw(0);
 let started=false;
 function play(){if(started)return;started=true;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return}
- const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/1000);draw(t);if(t<1)requestAnimationFrame(f)})(t0)}
+ draw(1)}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)play()},{threshold:.25}).observe(svg);
 
 // legends
@@ -133,4 +133,4 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting)play()},{threshold:.25}).o
  `<div class="fact"><b>${pe.year}</b><span>Busiest year: ${fmt(pe.expeditions)} expeditions</span></div>
   <div class="fact"><b>${fmt(pm.members)}</b><span>Most members in a year (${pm.year})</span></div>
   <div class="fact"><b>${pct(d1.r)} → ${pct(d7.r)}</b><span>Success rate, 1950s to 2010s (${fmt(d1.e)} and ${fmt(d7.e)} expeditions)</span></div>`})();
-</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);setInterval(post,1200)})();</script></body></html>
+</script><script>(function(){if(parent===window)return;const b=document.body,post=()=>parent.postMessage({story:1,h:Math.ceil(b.getBoundingClientRect().height)},'*');new ResizeObserver(post).observe(b);addEventListener('load',post);post()})();</script></body></html>
